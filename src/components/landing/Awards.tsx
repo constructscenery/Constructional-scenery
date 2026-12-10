@@ -2,7 +2,8 @@ type Award = {
   organisation: string;
   distinction: string;
   category: string;
-  tone: "silver" | "gold";
+  tone: "silver" | "gold" | "neutral";
+  year?: string;
 };
 
 type AwardedProduction = {
@@ -36,6 +37,40 @@ const productions: AwardedProduction[] = [
       { organisation: "The One Show", distinction: "Silver Pencil", category: "Craft / Art Direction", tone: "silver" },
     ],
   },
+  {
+    id: "the-father",
+    title: "The Father",
+    client: "Feature Film",
+    year: "2020",
+    imageFile: "the-father.jpg",
+    imageAlt: "Production still from The Father",
+    credits: [
+      { role: "Production Design", name: "Peter Francis" },
+      { role: "Set Decoration", name: "Cathy Featherstone" },
+      { role: "Set Construction", name: "Construct Scenery Limited" },
+    ],
+    awards: [
+      { organisation: "Academy Awards", distinction: "Nominee", category: "Best Production Design", tone: "neutral", year: "2021" },
+      { organisation: "BAFTA", distinction: "Nominee", category: "Production Design", tone: "neutral", year: "2021" },
+      { organisation: "British Film Designers Guild", distinction: "Winner", category: "Independent Feature Film – Contemporary", tone: "gold", year: "2021 awards" },
+    ],
+  },
+  {
+    id: "enola-holmes",
+    title: "Enola Holmes",
+    client: "Netflix · Feature Film",
+    year: "2020",
+    imageFile: "enola-holmes.jpg",
+    imageAlt: "Production still from Enola Holmes",
+    credits: [
+      { role: "Production Design", name: "Michael Carlin" },
+      { role: "Set Decoration", name: "Lisa Chugg" },
+      { role: "Set Construction", name: "Construct Scenery Limited" },
+    ],
+    awards: [
+      { organisation: "British Film Designers Guild", distinction: "Finalist", category: "International Studio Feature Film – Period", tone: "neutral", year: "2020 awards" },
+    ],
+  },
 ];
 
 // Locally bundled photographs only. Adding another production does not require an API change.
@@ -55,7 +90,7 @@ export function Awards() {
             <p className="mb-6 text-[11px] uppercase tracking-[0.3em] text-chrome">International recognition</p>
             <h2 id="awards-heading" className="font-display text-5xl md:text-7xl text-balance leading-[0.95]">Awards &amp; recognition.</h2>
           </div>
-          <p className="md:max-w-xs text-ink-soft">Celebrating award-winning productions brought to life by our construction team.</p>
+          <p className="md:max-w-xs text-ink-soft">Celebrating award-winning and nominated productions brought to life by our construction team.</p>
         </header>
 
         <div className="space-y-8">
@@ -74,12 +109,12 @@ export function Awards() {
                   <header className="text-center">
                     <p className="text-xs uppercase tracking-[0.2em] text-zinc-400">{production.client} · {production.year}</p>
                     <h3 id={"award-" + production.id} className="mt-3 font-display text-4xl md:text-6xl uppercase tracking-tight">{production.title}</h3>
-                    <p className="mt-4 text-sm text-zinc-300">Selected awards received by the production</p>
+                    <p className="mt-4 text-sm text-zinc-300">Selected awards and nominations for the production</p>
                   </header>
-                  <ul className="mt-10 grid divide-y divide-white/15 border-y border-white/15 md:grid-cols-3 md:divide-y-0 md:divide-x">
+                  <ul className={"mt-10 grid divide-y divide-white/15 border-y border-white/15 " + (production.awards.length === 1 ? "grid-cols-1" : "md:grid-cols-3 md:divide-y-0 md:divide-x")}>
                     {production.awards.map((award) => (
                       <li key={award.organisation + award.category} className="px-4 py-8 text-center">
-                        <p className="text-xs uppercase tracking-[0.18em] text-zinc-300">{award.organisation} · {production.year}</p>
+                        <p className="text-xs uppercase tracking-[0.18em] text-zinc-300">{award.organisation} · {award.year ?? production.year}</p>
                         <p className={"mt-3 font-display text-3xl md:text-4xl " + (award.tone === "gold" ? "text-[#D4AF37]" : "text-zinc-200")}>{award.distinction}</p>
                         <p className="mt-3 text-sm leading-relaxed text-zinc-300">{award.category}</p>
                       </li>
@@ -99,7 +134,7 @@ export function Awards() {
           })}
         </div>
         <div className="mx-auto mt-10 max-w-3xl text-center">
-          <p className="text-lg md:text-xl text-ink">A huge thank you to our exceptional team, whose skill, dedication and craftsmanship made this achievement possible.</p>
+          <p className="text-lg md:text-xl text-ink">A huge thank you to our exceptional team, whose skill, dedication and craftsmanship made these achievements possible.</p>
           <p className="mt-8 font-display text-xl md:text-2xl uppercase tracking-tight">We build your world.</p>
           <p className="mt-2 text-[11px] uppercase tracking-[0.3em] text-chrome">Forma ab chao</p>
         </div>
