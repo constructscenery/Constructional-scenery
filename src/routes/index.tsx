@@ -4,7 +4,7 @@ import { Hero } from "@/components/landing/Hero";
 import { Logos } from "@/components/landing/Logos";
 import { About } from "@/components/landing/About";
 import { Projects } from "@/components/landing/Projects";
-import { Awards } from "@/components/landing/Awards";
+import { Awards, recognitionQuery } from "@/components/landing/Awards";
 import { Process } from "@/components/landing/Process";
 import { Testimonials } from "@/components/landing/Testimonials";
 import { Sustainability } from "@/components/landing/Sustainability";
@@ -24,6 +24,7 @@ import type {
 } from "@/lib/api/types";
 
 const homepageQueries = [
+  recognitionQuery,
   { queryKey: ["hero"], queryFn: () => apiFetch<ApiHero>("/api/hero") },
   { queryKey: ["logos"], queryFn: () => apiFetch<ApiLogo[]>("/api/logos") },
   { queryKey: ["about"], queryFn: () => apiFetch<ApiAbout>("/api/about") },
@@ -70,11 +71,11 @@ function Index() {
       <Logos />
       <About />
       <Projects />
-      <Awards />
       <Process />
       <Testimonials />
       <Sustainability />
       <FinalCTA />
+      <Awards />
       <Footer />
     </main>
   );
