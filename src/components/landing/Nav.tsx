@@ -26,7 +26,6 @@ export function Nav() {
       ]
     : [
         { href: isHome ? "#work" : "/#work", label: "Work" },
-        { href: isHome ? "#awards" : "/#awards", label: "Awards" },
         { href: isHome ? "#process" : "/#process", label: "Process" },
         { href: isHome ? "#about" : "/#about", label: "Studio" },
         { href: isHome ? "#contact" : "/#contact", label: "Contact" },
@@ -51,7 +50,7 @@ export function Nav() {
                 Construct Scenery
               </span>
             </Link>
-            <nav className="hidden lg:flex items-center gap-6">
+            <nav className="hidden md:flex items-center gap-8">
               {links.map((l) => (
                 <a
                   key={l.href}
@@ -63,13 +62,10 @@ export function Nav() {
               ))}
             </nav>
             <div className="flex items-center gap-2">
-              {!isWorld && (
-                <a href={isHome ? "#awards" : "/#awards"} className="lg:hidden text-[12px] font-medium text-ink-soft hover:text-ink">Awards</a>
-              )}
               <ThemeToggle />
               <a
                 href={isHome ? "#contact" : "/#contact"}
-                className="hidden sm:inline-flex rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-background hover:opacity-90 transition"
+                className="rounded-full bg-ink px-4 py-2 text-[13px] font-medium text-background hover:opacity-90 transition"
               >
                 Start a project
               </a>
