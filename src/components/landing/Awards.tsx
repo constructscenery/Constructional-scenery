@@ -31,9 +31,9 @@ function AwardDetails({ award }: { award: Award }) {
 }
 
 export function Awards() {
-  const { data } = useQuery(recognitionQuery);
+  const { data, isError } = useQuery(recognitionQuery);
   // No hardcoded fallback: a hidden section, unavailable API or empty list never publishes draft claims.
-  if (!data?.enabled || !data.productions.length) return null;
+  if (isError || !data?.enabled || !data.productions.length) return null;
   const [featured, ...others] = data.productions;
 
   return (
