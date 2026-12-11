@@ -40,7 +40,7 @@ export const Route = createFileRoute("/")({
   loader: async ({ context }) => {
     await Promise.all(
       homepageQueries.map((query) =>
-        context.queryClient.ensureQueryData(query).catch(() => undefined),
+        context.queryClient.ensureQueryData<unknown>({ queryKey: query.queryKey, queryFn: query.queryFn }).catch(() => undefined),
       ),
     );
   },
