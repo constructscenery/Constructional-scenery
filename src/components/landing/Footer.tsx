@@ -10,7 +10,7 @@ export function Footer() {
   });
 
   const brandName = data?.brandName ?? "Construct/Scenery";
-  const columns = (data?.columns ?? []) as { title: string; links: string[] }[];
+  const columns: { title: string; links: (string | { label: string; url: string })[] }[] = data?.columns ?? [];
   const instagram = data?.instagram || null;
   const linkedin = data?.linkedin || null;
   const vimeo = data?.vimeo || null;
@@ -50,7 +50,7 @@ export function Footer() {
             <div key={c.title} className="md:col-span-2">
               <div className="text-[11px] uppercase tracking-[0.25em] text-white/40 mb-5">{c.title}</div>
               <ul className="space-y-3">
-                {c.links.map((link: any) => {
+                {c.links.map((link) => {
                   const isString = typeof link === "string";
                   const label = isString ? link : link.label;
                   const url = isString ? "#" : link.url;
