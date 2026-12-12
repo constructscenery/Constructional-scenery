@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiFetch } from "@/lib/api/client";
 import type { ApiFooter } from "@/lib/api/types";
 
-export function Footer() {
+export function Footer({ contactAnchor = true }: { contactAnchor?: boolean } = {}) {
   const { data } = useQuery({
     queryKey: ["footer"],
     queryFn: () => apiFetch<ApiFooter>("/api/footer"),
@@ -16,7 +16,7 @@ export function Footer() {
   const vimeo = data?.vimeo || null;
 
   return (
-    <footer id="contact" className="bg-zinc-950 text-white">
+    <footer id={contactAnchor ? "contact" : undefined} className="bg-zinc-950 text-white">
       <div className="container-x py-20">
         <div className="grid gap-12 md:grid-cols-12">
           <div className="md:col-span-4 flex flex-col md:items-start">

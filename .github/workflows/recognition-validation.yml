@@ -1,7 +1,7 @@
 name: Recognition website validation
 on:
   push:
-    branches: [feature/awards-recognition]
+    branches: [feature/awards-recognition, feature/compact-contact]
   pull_request:
     branches: [main]
 permissions:
@@ -16,5 +16,6 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: node --experimental-strip-types --test tests/contact-links.test.mjs
       - run: npx tsc --noEmit
       - run: npm run build

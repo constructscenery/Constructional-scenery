@@ -74,9 +74,9 @@ function Index() {
       <Process />
       <Testimonials />
       <Sustainability />
-      <FinalCTA />
       <Awards />
-      <Footer />
+      <FinalCTA />
+      <Footer contactAnchor={false} />
     </main>
   );
 }
